@@ -9,6 +9,7 @@ import {
   SavedGiftItem,
 } from '@/types/council';
 import { formatMoney } from '@/lib/demo-council';
+import { DEMO_RECIPIENT_PROFILE } from '@/lib/demo-profile';
 import { WorkshopBackdrop } from '@/components/WorkshopBackdrop';
 import { Navbar, AppScreen } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -30,9 +31,15 @@ export default function HomePage() {
   const [savedGifts, setSavedGifts] = useState<SavedGiftItem[]>([]);
   const [showSavedModal, setShowSavedModal] = useState(false);
   const [showDemoCatalog, setShowDemoCatalog] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
 
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('demo') === '1') {
+        setDemoMode(true);
+        setRecipientInput(DEMO_RECIPIENT_PROFILE);
+      }
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -50,6 +57,26 @@ export default function HomePage() {
     } catch {
       // Ignore storage write errors
     }
+  };
+
+  const handleStartDemo = () => {
+    setDemoMode(true);
+    setRecipientInput(DEMO_RECIPIENT_PROFILE);
+    setCouncilData(null);
+    setError(null);
+    setIsLoading(false);
+    setScreen('form');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRestartDemo = () => {
+    setDemoMode(true);
+    setRecipientInput(DEMO_RECIPIENT_PROFILE);
+    setCouncilData(null);
+    setError(null);
+    setIsLoading(false);
+    setScreen('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavigate = (nextScreen: AppScreen, sectionId?: string) => {
@@ -132,6 +159,9 @@ export default function HomePage() {
         savedCount={savedGifts.length}
         onOpenSaved={() => setShowSavedModal(true)}
         onOpenDemoCatalog={() => setShowDemoCatalog(true)}
+        demoMode={demoMode}
+        onStartDemo={handleStartDemo}
+        onRestartDemo={handleRestartDemo}
       />
 
       <main className="relative z-10 flex-1">
@@ -142,7 +172,7 @@ export default function HomePage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <HeroSection
                 onStart={() => handleNavigate('form')}
@@ -154,10 +184,10 @@ export default function HomePage() {
           {screen === 'form' && (
             <motion.div
               key="form"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <RecipientForm
                 initialData={recipientInput}
@@ -170,10 +200,10 @@ export default function HomePage() {
           {screen === 'debate' && recipientInput && (
             <motion.div
               key="debate"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <DebateRoom
                 input={recipientInput}
@@ -196,17 +226,19 @@ export default function HomePage() {
           {screen === 'decision' && councilData && (
             <motion.div
               key="decision"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             >
               <SantaReveal
                 data={councilData}
                 isSaved={isCurrentGiftSaved}
+                demoMode={demoMode}
                 onAskAgain={handleAskAgain}
                 onNewSearch={() => handleNavigate('form')}
                 onSaveGift={handleSaveGift}
+                onRestartDemo={handleRestartDemo}
               />
             </motion.div>
           )}

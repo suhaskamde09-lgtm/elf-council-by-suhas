@@ -95,6 +95,11 @@ export function ProductCard({
             >
               {accent.label}
             </span>
+            {!product.isLiveProduct && (
+              <span className="rounded-full bg-[#D8AC60]/15 border border-[#D8AC60]/40 px-2 py-0.5 text-[10px] font-semibold text-[#D8AC60]">
+                Demo Catalog
+              </span>
+            )}
             {isWithinBudget === true && (
               <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                 <CheckCircle2 className="h-2.5 w-2.5" />
@@ -131,7 +136,7 @@ export function ProductCard({
             </span>
           ) : (
             <span className="text-[11px] italic text-[#A7BBA8]">
-              {product.isLiveProduct ? 'Price unavailable' : 'Live price on Amazon.in'}
+              {product.isLiveProduct ? 'Price unavailable' : 'Demo Catalog Estimate'}
             </span>
           )}
         </div>

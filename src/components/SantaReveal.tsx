@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Wallet,
   AlertTriangle,
+  RotateCcw,
 } from 'lucide-react';
 import { CouncilDebateResponse } from '@/types/council';
 import { formatMoney } from '@/lib/demo-council';
@@ -26,17 +27,21 @@ import { ProductCard } from '@/components/ProductCard';
 interface SantaRevealProps {
   data: CouncilDebateResponse;
   isSaved: boolean;
+  demoMode?: boolean;
   onAskAgain: () => void;
   onNewSearch: () => void;
   onSaveGift: () => void;
+  onRestartDemo?: () => void;
 }
 
 export function SantaReveal({
   data,
   isSaved,
+  demoMode = false,
   onAskAgain,
   onNewSearch,
   onSaveGift,
+  onRestartDemo,
 }: SantaRevealProps) {
   const [revealed, setRevealed] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
@@ -104,19 +109,35 @@ export function SantaReveal({
         ) : (
           <motion.div
             key="revealed-pick"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative space-y-6"
           >
+            {/* Celebratory Golden Radial Burst */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: [0, 0.75, 0.35], scale: [0.6, 1.15, 1] }}
+              transition={{ duration: 1.4, ease: 'easeOut' }}
+              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-80 w-[42rem] max-w-full rounded-full bg-[radial-gradient(circle,rgba(216,172,96,0.38)_0%,rgba(216,172,96,0.1)_45%,transparent_72%)] blur-2xl"
+            />
+
             {/* Ornate Red & Gold Ribbon Banner */}
-            <div className="flex justify-center">
-              <div className="inline-block rounded-2xl border-2 border-[#D8AC60] bg-gradient-to-r from-[#8F2724] via-[#B83A36] to-[#8F2724] px-8 sm:px-14 py-2.5 shadow-xl">
+            <motion.div
+              initial={{ opacity: 0, y: -14, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="relative flex justify-center"
+            >
+              <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-[#D8AC60] bg-gradient-to-r from-[#8F2724] via-[#B83A36] to-[#8F2724] px-8 sm:px-14 py-2.5 shadow-[0_12px_36px_rgba(216,172,96,0.3)]">
+                <Sparkles className="h-5 w-5 text-[#D8AC60] shrink-0" />
                 <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-wide text-[#FFF7E9] text-center">
                   SANTA&apos;S FINAL PICK
                 </h1>
+                <Sparkles className="h-5 w-5 text-[#D8AC60] shrink-0" />
               </div>
-            </div>
+            </motion.div>
 
             {santa.noSuitableWithinBudget && santa.budgetAdvice && (
               <div className="mx-auto max-w-3xl flex items-start gap-3 rounded-2xl border border-[#D8AC60] bg-[#591F1D]/90 px-5 py-3.5 text-sm text-[#FFF7E9] shadow-lg">
@@ -167,6 +188,12 @@ export function SantaReveal({
                       </div>
                     )}
                   </div>
+
+                  {!winProd.isLiveProduct && (
+                    <span className="mb-2 inline-block rounded-full border border-[#8C6239]/40 bg-[#8C6239]/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#6B462B]">
+                      Demo Catalog · Sample Product
+                    </span>
+                  )}
 
                   <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2C180C]">
                     {winProd.title}
@@ -278,11 +305,24 @@ export function SantaReveal({
 
             {/* Freshness & Retailer Disclaimer */}
             <p className="text-center text-xs text-[#A7BBA8]">
-              Last checked: {new Date(data.retrievedAt).toLocaleString()} • Prices and availability may change. Please confirm details on the retailer&apos;s website.
+              {winProd.isLiveProduct
+                ? `Last checked: ${new Date(data.retrievedAt).toLocaleString()} • Prices and availability may change. Please confirm details on the retailer's website.`
+                : 'Demonstration catalog data — prices and listings are illustrative workshop samples, not live retailer inventory.'}
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              {demoMode && onRestartDemo && (
+                <button
+                  type="button"
+                  onClick={onRestartDemo}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#D8AC60] px-6 py-3 text-sm font-bold text-[#102D25] border border-[#FFF7E9]/40 hover:bg-[#e8c37c] shadow-lg transition-all cursor-pointer"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  <span>Restart Demo</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={onAskAgain}

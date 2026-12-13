@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, BookmarkCheck, Volume2, VolumeX } from 'lucide-react';
+import { Sparkles, BookmarkCheck, Volume2, VolumeX, Play, RotateCcw } from 'lucide-react';
 import { useCharacterInteraction } from '@/components/characters/CharacterInteractionContext';
 
 export type AppScreen = 'home' | 'form' | 'debate' | 'decision';
@@ -12,6 +12,9 @@ interface NavbarProps {
   savedCount: number;
   onOpenSaved: () => void;
   onOpenDemoCatalog: () => void;
+  demoMode: boolean;
+  onStartDemo: () => void;
+  onRestartDemo: () => void;
 }
 
 export function Navbar({
@@ -20,6 +23,9 @@ export function Navbar({
   savedCount,
   onOpenSaved,
   onOpenDemoCatalog,
+  demoMode,
+  onStartDemo,
+  onRestartDemo,
 }: NavbarProps) {
   const { soundEnabled, toggleSound } = useCharacterInteraction();
   return (
@@ -57,6 +63,33 @@ export function Navbar({
             className="hidden md:inline-block text-sm text-[#FFF7E9]/85 hover:text-[#D8AC60] transition-colors cursor-pointer"
           >
             Meet the elves
+          </button>
+
+          <button
+            type="button"
+            onClick={demoMode ? onRestartDemo : onStartDemo}
+            title={
+              demoMode
+                ? 'Restart hackathon demo from the beginning'
+                : 'Start guided hackathon demo flow with sample profile'
+            }
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              demoMode
+                ? 'border-[#D8AC60] bg-[#D8AC60]/20 text-[#D8AC60] hover:bg-[#D8AC60]/30'
+                : 'border-[#D8AC60]/35 bg-[#173E32]/85 text-[#FFF7E9]/90 hover:border-[#D8AC60] hover:text-[#D8AC60]'
+            }`}
+          >
+            {demoMode ? (
+              <>
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Restart Demo</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3.5 w-3.5" />
+                <span>Demo Flow</span>
+              </>
+            )}
           </button>
 
           <button

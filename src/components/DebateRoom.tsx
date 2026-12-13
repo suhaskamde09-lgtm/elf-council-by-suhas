@@ -357,7 +357,7 @@ export function DebateRoom({
             >
               {data.commerceMode === 'live_amazon'
                 ? 'Live Amazon.in Products'
-                : 'Demo / Search-Link Mode'}
+                : 'Demo Catalog (Sample Data)'}
             </span>
           )}
         </div>

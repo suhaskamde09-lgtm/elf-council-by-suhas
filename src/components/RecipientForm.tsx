@@ -24,6 +24,7 @@ import {
   RecipientInput,
   RelationshipType,
 } from '@/types/council';
+import { DEMO_RECIPIENT_PROFILE } from '@/lib/demo-profile';
 
 const AGE_GROUPS: AgeGroup[] = [
   'Child',
@@ -114,7 +115,28 @@ export function RecipientForm({
   const [additionalDetails, setAdditionalDetails] = useState(
     initialData?.additionalDetails ?? ''
   );
+  const [isDemoSample, setIsDemoSample] = useState<boolean>(
+    Boolean(initialData?.forceDemo)
+  );
   const [error, setError] = useState<string | null>(null);
+
+  const loadSampleProfile = () => {
+    setName(DEMO_RECIPIENT_PROFILE.name ?? '');
+    setAgeGroup(DEMO_RECIPIENT_PROFILE.ageGroup);
+    setRelationship(DEMO_RECIPIENT_PROFILE.relationship);
+    setInterests(DEMO_RECIPIENT_PROFILE.interests);
+    setPersonality(DEMO_RECIPIENT_PROFILE.personality);
+    setCurrency(DEMO_RECIPIENT_PROFILE.currency);
+    setMinBudget(
+      DEMO_RECIPIENT_PROFILE.minBudget !== undefined
+        ? String(DEMO_RECIPIENT_PROFILE.minBudget)
+        : ''
+    );
+    setMaxBudget(String(DEMO_RECIPIENT_PROFILE.maxBudget));
+    setAdditionalDetails(DEMO_RECIPIENT_PROFILE.additionalDetails ?? '');
+    setIsDemoSample(true);
+    setError(null);
+  };
 
   const toggleItem = (
     list: string[],
@@ -167,7 +189,10 @@ export function RecipientForm({
       minBudget: minVal,
       maxBudget: maxVal,
       additionalDetails: additionalDetails.trim() || undefined,
-      variationSeed: Date.now(),
+      variationSeed: isDemoSample
+        ? DEMO_RECIPIENT_PROFILE.variationSeed
+        : Date.now(),
+      forceDemo: isDemoSample || undefined,
     });
   };
 
@@ -178,14 +203,33 @@ export function RecipientForm({
 
   return (
     <div className="relative z-10 mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-9">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mb-3 inline-flex items-center gap-1.5 text-sm text-[#FFF7E9]/90 hover:text-[#D8AC60] transition-colors cursor-pointer drop-shadow"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to Workshop</span>
-      </button>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-sm text-[#FFF7E9]/90 hover:text-[#D8AC60] transition-colors cursor-pointer drop-shadow"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Workshop</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={loadSampleProfile}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+            isDemoSample
+              ? 'border-[#D8AC60] bg-[#D8AC60]/25 text-[#D8AC60]'
+              : 'border-[#D8AC60]/50 bg-[#0B201A]/85 text-[#FFF7E9] hover:border-[#D8AC60] hover:text-[#D8AC60]'
+          }`}
+        >
+          <Sparkles className="h-3.5 w-3.5 text-[#D8AC60]" />
+          <span>
+            {isDemoSample
+              ? 'Sample Profile Loaded: Aarav (Demo)'
+              : 'Load Sample Profile (Aarav)'}
+          </span>
+        </button>
+      </div>
 
       {/* Ancient Weathered Parchment Scroll */}
       <form
