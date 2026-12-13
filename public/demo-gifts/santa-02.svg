@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8F2724"/>
+      <stop offset="100%" stop-color="#3D100E"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="24" fill="url(#g)"/>
+  <rect x="10" y="10" width="220" height="220" rx="18" fill="none" stroke="#D8AC60" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="120" cy="86" r="44" fill="#FFF7E9" fill-opacity="0.12" stroke="#D8AC60" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="120" y="102" font-size="44" text-anchor="middle">🎅</text>
+  <rect x="52" y="18" width="136" height="22" rx="11" fill="#0B201A" fill-opacity="0.85" stroke="#D8AC60" stroke-opacity="0.6"/>
+  <text x="120" y="33" fill="#D8AC60" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1.2">SANTA PICK</text>
+  <text x="120" y="158" fill="#FFF7E9" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">Audio-Technica Studio Over-Ear</text>
+  <text x="120" y="177" fill="#FFF7E9" font-family="Georgia, serif" font-size="13" font-weight="600" text-anchor="middle" opacity="0.92">Headphones</text>
+  <rect x="68" y="192" width="104" height="26" rx="13" fill="#D8AC60"/>
+  <text x="120" y="210" fill="#102D25" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle">₹4,999</text>
+</svg>

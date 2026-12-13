@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+}
+
+@theme inline {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-dialogue: 'Cormorant Garamond', Georgia, serif;
+
+  --color-forest: #102D25;
+  --color-midnight: #173E32;
+  --color-cream: #FFF7E9;
+  --color-crimson: #B83A36;
+  --color-gold: #D8AC60;
+  --color-snow: #FDFCF8;
+  --color-sage: #A7BBA8;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(105vh) translateX(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes floatGold {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+@keyframes warmPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
+
+.animate-float-gold {
+  animation: floatGold ease-in-out infinite;
+}
+
+.animate-warm-pulse {
+  animation: warmPulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-float-gold,
+  .animate-warm-pulse {
+    animation: none !important;
+  }
+}
